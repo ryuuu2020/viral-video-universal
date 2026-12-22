@@ -1,0 +1,13 @@
+node_modules/
+dist/
+data/
+.DS_Store
+*.log
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/library-brief.md
+
+release/
+dist-server/
+.impeccable/

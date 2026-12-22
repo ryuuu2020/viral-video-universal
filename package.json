@@ -1,0 +1,71 @@
+{
+  "name": "viral-video-universal",
+  "productName": "爆款视频分析",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c blue,yellow \"npm:dev:server\" \"vite --host 127.0.0.1\"",
+    "dev:server": "PORT=8900 tsx watch server/index.ts",
+    "build": "tsc --noEmit && vite build",
+    "build:server": "esbuild server/index.ts --bundle --platform=node --format=esm --outfile=dist-server/index.mjs --external:playwright --external:playwright-core --banner:js=\"import { createRequire as __createRequire } from 'node:module'; const require = __createRequire(import.meta.url);\"",
+    "build:app": "npm run build && npm run build:server",
+    "start": "NODE_ENV=production SERVE_STATIC=1 node --import tsx server/index.ts",
+    "electron": "npm run build:app && electron .",
+    "pack": "npm run build:app && electron-builder --dir",
+    "dist": "npm run build:app && electron-builder --mac"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "lucide-react": "^0.468.0",
+    "multer": "^2.0.2",
+    "playwright": "^1.57.0",
+    "playwright-core": "^1.57.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/multer": "^2.0.0",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "^5.1.0",
+    "concurrently": "^9.2.1",
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.20.6",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.2"
+  },
+  "build": {
+    "appId": "com.viralvideo.universal",
+    "productName": "爆款视频分析通用版",
+    "asar": false,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-server/**/*",
+      "electron/**/*",
+      "package.json",
+      "node_modules/playwright/**/*",
+      "node_modules/playwright-core/**/*"
+    ],
+    "asarUnpack": [
+      "node_modules/playwright/**/*",
+      "node_modules/playwright-core/**/*"
+    ],
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.productivity",
+      "identity": null
+    }
+  }
+}

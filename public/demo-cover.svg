@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="960" viewBox="0 0 720 960">
+  <rect width="720" height="960" fill="#17233f"/>
+  <path d="M0 700L720 430V960H0Z" fill="#223255"/>
+  <g fill="none" stroke="#8f9bb8" stroke-width="1" opacity=".35">
+    <path d="M64 0V960M176 0V960M288 0V960M400 0V960M512 0V960M624 0V960"/>
+    <path d="M0 80H720M0 192H720M0 304H720M0 416H720M0 528H720M0 640H720M0 752H720M0 864H720"/>
+  </g>
+  <path d="M56 82H174" stroke="#e8fa68" stroke-width="8"/>
+  <text x="56" y="202" font-family="Arial,sans-serif" font-size="26" fill="#aab5cb">RETENTION NOTE / 001</text>
+  <text x="56" y="326" font-family="Arial,sans-serif" font-size="74" font-weight="700" fill="#ffffff">前 3 秒</text>
+  <text x="56" y="418" font-family="Arial,sans-serif" font-size="74" font-weight="700" fill="#ffffff">决定留下？</text>
+  <path d="M58 496H642" stroke="#e8fa68" stroke-width="8"/>
+  <g fill="#e8fa68"><rect x="56" y="486" width="78" height="28"/><rect x="394" y="478" width="16" height="44"/></g>
+  <text x="56" y="610" font-family="Arial,sans-serif" font-size="32" fill="#dbe1ec">钩子不是全部</text>
+  <text x="56" y="662" font-family="Arial,sans-serif" font-size="32" fill="#dbe1ec">兑现才是留存</text>
+  <text x="56" y="874" font-family="monospace" font-size="22" fill="#aab5cb">00:00 — 01:01  ·  结构研究</text>
+</svg>

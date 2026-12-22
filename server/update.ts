@@ -41,10 +41,10 @@ function pickDownloadUrl(assets: unknown): string | undefined {
   if (!Array.isArray(assets)) return undefined;
   const list = assets.filter((asset): asset is { name: string; browser_download_url: string } =>
     Boolean(asset) && typeof asset === "object" && typeof (asset as any).name === "string" && typeof (asset as any).browser_download_url === "string");
-  const macArm = list.find((asset) => /mac|darwin/i.test(asset.name) && /arm64|aarch64/i.test(asset.name) && /\.(dmg|zip)$/i.test(asset.name));
-  return (macArm
-    || list.find((asset) => /\.dmg$/i.test(asset.name))
-    || list.find((asset) => /\.zip$/i.test(asset.name)))?.browser_download_url;
+  const dmgArm = list.find((asset) => /\.dmg$/i.test(asset.name) && /arm64|aarch64/i.test(asset.name));
+  const anyDmg = list.find((asset) => /\.dmg$/i.test(asset.name));
+  const zipArm = list.find((asset) => /\.zip$/i.test(asset.name) && /arm64|aarch64/i.test(asset.name));
+  return (dmgArm || anyDmg || zipArm || list.find((asset) => /\.zip$/i.test(asset.name)))?.browser_download_url;
 }
 
 export async function checkForUpdate(): Promise<UpdateCheckResult> {

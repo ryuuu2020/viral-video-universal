@@ -1,7 +1,7 @@
 {
   "name": "viral-video-universal",
   "productName": "爆款视频分析",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "main": "electron/main.cjs",
